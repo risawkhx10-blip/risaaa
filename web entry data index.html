@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Entry Data - SMK Negeri 1 Purbalingga</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h1>SMK Negeri 1 Purbalingga</h1>
+                    <p>Sistem Informasi Data Siswa</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" data-view="dashboard-view" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" data-view="form-view" class="nav-link"><i class="fas fa-user-plus"></i> Entry Data</a></li>
+                    <li><a href="#" data-view="table-view" class="nav-link"><i class="fas fa-table"></i> Data Siswa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Siswa</h3>
+                        <p class="stat-number" id="total-students">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Siswa Baru (Hari Ini)</h3>
+                        <p class="stat-number" id="new-students-today">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Jurusan Teknik Komputer</h3>
+                        <p class="stat-number" id="tkj-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Jurusan Akuntansi</h3>
+                        <p class="stat-number" id="akl-count">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Entry View -->
+            <section id="form-view" class="view">
+                <h2>Form Entry Data Siswa</h2>
+                <form id="student-form" class="student-form">
+                    <input type="hidden" id="student-id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nis">NIS</label>
+                            <input type="text" id="nis" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jurusan">Jurusan</label>
+                            <select id="jurusan" required>
+                                <option value="">-- Pilih Jurusan --</option>
+                                <option value="Teknik Komputer dan Jaringan">Teknik Komputer dan Jaringan</option>
+                                <option value="Akuntansi dan Keuangan Lembaga">Akuntansi dan Keuangan Lembaga</option>
+                                <option value="Multimedia">Multimedia</option>
+                                <option value="Tata Boga">Tata Boga</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tahun-masuk">Tahun Masuk</label>
+                            <input type="number" id="tahun-masuk" min="2020" max="2030" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="alamat">Alamat</label>
+                            <textarea id="alamat" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            <i class="fas fa-save"></i> Simpan Data
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display:none;">
+                            <i class="fas fa-times"></i> Batal
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Table View -->
+            <section id="table-view" class="view">
+                <div class="table-header">
+                    <h2>Data Seluruh Siswa</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Cari berdasarkan NIS atau Nama...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="student-table">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama Lengkap</th>
+                                <th>Jurusan</th>
+                                <th>Tahun Masuk</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body">
+                            <!-- Data akan dimuat oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    <p id="no-data-message" style="display: none; text-align: center; margin-top: 20px;">Belum ada data siswa.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 - Pengembangan Sistem Informasi oleh Tim IT SMK Negeri 1 Purbalingga</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
